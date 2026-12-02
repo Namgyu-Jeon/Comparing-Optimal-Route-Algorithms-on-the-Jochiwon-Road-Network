@@ -65,6 +65,11 @@
       "sha256": "d0db2551176aa46415bf3f34b9111c285ebf9ac597e5c8597aee2b516b0acee9",
       "bytes": 53653,
       "origin": "pinned team repository"
+    },
+    "results/raw/scaling-5-to-30km.csv": {
+      "sha256": "72a01bed99a9a1c7bf770092f02ea0d572f93268071a0e886ec50489b8232f67",
+      "bytes": 2364,
+      "origin": "separate extension summary; analyzed independently from the pinned main benchmark"
     }
   }
 }

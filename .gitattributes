@@ -2,3 +2,4 @@
 
 # Preserve original measurement bytes.
 results/raw/* -text
+results/raw/scaling-5-to-30km.csv whitespace=cr-at-eol
