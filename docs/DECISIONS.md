@@ -1,6 +1,5 @@
 # Repository decisions
 
-- Use the owner's earlier technical portfolio as the narrative structure; use the project-workflow template for repository procedures.
 - Use English prose and identify the owner as the overall designer and non-code contributor.
 - Pin team evidence to one source revision and preserve byte-level hashes.
 - Keep demonstration traces separate from aggregate benchmark results.
