@@ -2,3 +2,7 @@
 *.bat text eol=crlf
 *.cmd text eol=crlf
 *.ps1 text eol=crlf
+
+# Preserve archived evidence bytes and original line endings.
+results/raw/* -text
+results/raw/scaling-5-to-30km.csv whitespace=cr-at-eol

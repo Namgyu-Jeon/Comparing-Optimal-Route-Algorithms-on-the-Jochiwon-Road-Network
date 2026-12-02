@@ -52,6 +52,10 @@ The website's many-request display computes `K × A* time`, `CCH update time + K
 
 ## Rebuilding this portfolio
 
-Run `python scripts/build_results.py` from this repository with Python 3 and matplotlib available. It reads only `results/raw/`, writes the summary, hash manifest, and five figures, and never produces new simulation timing values. Python is used for portfolio analysis; the team's simulator and benchmark use TypeScript/Node.js.
+Run `python scripts/build_results.py` from this repository with Python 3 and matplotlib available. It reads only `results/raw/`, writes the summary, hash manifest, and seven figures, and never produces new simulation timing values. Python is used for portfolio analysis; the team's simulator and benchmark use TypeScript/Node.js.
 
 See [provenance](source-provenance.md) for exact upstream paths.
+
+## Exploratory extension
+
+The separate 5–30 km summary archive contains 30 workload/size rows and uses a different graph snapshot. Its archived paired-gap field can be plotted and fitted, but individual paired runs and the original execution environment are not retained. The logarithmic fit is descriptive, and the other two workloads show why its shape is not an algorithmic complexity result. See [source provenance](source-provenance.md) for the archive boundary.

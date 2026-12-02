@@ -1,17 +1,16 @@
-# Current project state
+# Portfolio content-freeze record
 
-Last verified: 2026-12-02.
+Date: 2026-12-02. This versioned record describes the final content freeze; consult GitHub PR metadata for the current merge status.
 
-- Project: Jochiwon route-search personal portfolio.
-- Branch: `docs/c1-portfolio`; default branch: `main`.
-- Approved template baseline: `37de6e49bd2710d56e0466cc44470ce6eb91baa2`.
-- Upstream team evidence: `8af1da9b4cb3c76c30a0fba58e74c6b32f0f5fbd`.
-- Lifecycle: `GIT_APPROVED`; owner approved new public repository creation, commit, normal push, and Draft PR.
-- Local scope: portfolio content plus initialized workflow documents and a main-branch commit guard.
-- Evidence: five figures and result tables rebuilt; nine archived hashes and 150 published timing medians checked; figures and all PDF pages inspected by the agent.
-- Human manual acceptance: pending. Do not claim `MANUAL_VERIFIED`.
-- Exclusions: no team-repository modification, no merge, no application deployment, no raw videos or private transcripts, no new dependency installation.
-- Next authorized action: finish staged checks, commit with `docs: add Jochiwon route algorithm portfolio`, push feature branch, and open a Draft PR.
-- Rollback point: template baseline above; original team sources and local artifacts remain untouched.
+- Project: Jochiwon Route Algorithms, personal design portfolio.
+- English public repository: `Namgyu-Jeon/Jochiwon-Route-Algorithms`.
+- Working branch for this revision: `docs/final-portfolio`.
+- Previous merged baseline: `7a6f119a5e91817409abc4a4ba0d5681cbde40c8`.
+- Team evidence revision: `8af1da9b4cb3c76c30a0fba58e74c6b32f0f5fbd`.
+- User authority: revise the blog, rename the public repository, commit and upload, merge through a PR, and create a private Korean review repository with the translated portfolio on main.
+- Verification scope: links, 14 source hashes, 150 normal and nine traffic summary medians, 30 extension summaries, the descriptive fit, figures, and original presentation material references.
+- Human manual content acceptance: not asserted.
+- Exclusions: no team checkout modification, no team main change, no production dependency installation, no video binaries, no private transcript publication, no claim that a fitted trend proves complexity.
+- Recovery baseline: previous merged revision above; preserve history and revert through a reviewed change if needed.
 
-Project specification: [PROJECT_INIT.md](../../PROJECT_INIT.md). Reader-facing evidence: [source provenance](../source-provenance.md).
+Specification: [PROJECT_INIT.md](../../PROJECT_INIT.md). Measurement boundaries: [methodology](../methodology.md). Source scope: [provenance](../source-provenance.md).

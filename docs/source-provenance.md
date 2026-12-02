@@ -23,8 +23,20 @@ All paths in the right column refer to that exact upstream revision. [source-man
 | traffic-route-2.json | public/study/traffic/T2-r2000-2.json |
 | demo-r5000.json | public/study/traces/r5000.json |
 | road-graph.json | public/graph/study.json |
+| demo-n10.json | public/study/traces/n10.json |
+| demo-r500.json | public/study/traces/r500.json |
+| demo-r2000.json | public/study/traces/r2000.json |
+| traffic-route-3.json | public/study/traffic/T2-r2000-3.json |
 
 The generated charts and tables analyze these archived records. They are not screenshots of a newly executed benchmark. The road map is redrawn from the archived graph and route IDs, with unchanged route choices.
+
+## Separate extension archive
+
+`results/raw/scaling-5-to-30km.csv` preserves the project archive named `jochiwon-5-to-30-km-scaling.csv`. It contains 30 summary rows: ten graph sizes for each of `fixed`, `growing`, and `logarithmic_workload`. It is not a file from the pinned team benchmark. Its 5 km graph contains 4,291 intersections rather than 4,006.
+
+The supplied logarithmic-fit image corresponds to the `logarithmic_workload` rows and their `pairedMs` field. The English figure is redrawn from those numeric rows; a least-squares fit against the natural logarithm of node count reproduces R² approximately 0.991. The comparison figure shows all three archived workloads to preserve the effect of route selection.
+
+The archive does not retain individual paired repetitions, its complete graph-generation procedure, or original runtime metadata. The paired-gap aggregation therefore cannot be independently reconstructed, and the two displayed method summaries must not be subtracted as though that were the stored `pairedMs` statistic. Only the chart and fit can be rebuilt from the retained summary. This is exploratory evidence, not proof of logarithmic algorithm complexity or an independently reproduced extended benchmark.
 
 ## Road data
 

@@ -59,6 +59,33 @@ def main():
             if abs(actual-float(row['median_ms'])) > 0.00011:
                 errors.append(f'Median mismatch: {row["size_label"]}/{row["algorithm"]}')
             checked += 1
+    traffic_groups = collections.defaultdict(list)
+    with (ROOT/'results/raw/traffic-runs.csv').open(encoding='utf-8', newline='') as f:
+        for row in csv.DictReader(f):
+            traffic_groups[(row['od_id'],row['scenario'],row['algorithm'])].append(float(row['search_ms']))
+    traffic_aggregates = collections.defaultdict(list)
+    for (_,scenario,algorithm),values in traffic_groups.items():
+        if len(values) != 5:
+            errors.append('Traffic group does not have five repetitions')
+        traffic_aggregates[(scenario,algorithm)].append(statistics.median(values))
+    traffic_summary = json.loads((ROOT/'results/raw/traffic-index.json').read_text())['summary']
+    for row in traffic_summary:
+        actual = statistics.median(traffic_aggregates[(row['scenario'],row['algorithm'])])
+        if abs(actual-row['searchMs']) > 0.00011:
+            errors.append(f'Traffic median mismatch: {row["scenario"]}/{row["algorithm"]}')
+    import math
+    with (ROOT/'results/raw/scaling-5-to-30km.csv').open(encoding='utf-8-sig',newline='') as f:
+        extension = list(csv.DictReader(f))
+    if collections.Counter(r['condition'] for r in extension) != {'fixed':10,'growing':10,'logarithmic_workload':10}:
+        errors.append('Extension summary condition counts differ from the archive')
+    fit = json.loads((ROOT/'results/extension-fit.json').read_text())
+    selected = [r for r in extension if r['condition']=='logarithmic_workload']
+    actual_y = [float(r['pairedMs']) for r in selected]
+    mean_y = statistics.mean(actual_y)
+    predicted_y = [fit['a']*math.log(int(r['nodes']))+fit['b'] for r in selected]
+    actual_r2 = 1-sum((a-b)**2 for a,b in zip(actual_y,predicted_y))/sum((a-mean_y)**2 for a in actual_y)
+    if abs(actual_r2-fit['r_squared'])>1e-10:
+        errors.append('Descriptive extension fit does not match its archived points')
     files = [p for p in ROOT.rglob('*') if p.is_file() and '.git' not in p.parts]
     for path in files:
         rel = path.relative_to(ROOT)
@@ -75,7 +102,7 @@ def main():
     if errors:
         raise SystemExit('\n'.join(errors))
     print(f'PASS: {len(docs)} Markdown files, {links} local links, {len(manifest["files"])} archive hashes, '
-          f'{checked} reproduced summary medians, {len(files)} public-package files checked.')
+          f'{checked} normal and {len(traffic_summary)} traffic summary medians, {len(extension)} extension summaries, {len(files)} package files checked.')
     print('Manual owner review and Git publication have not been performed by this check.')
 
 
