@@ -17,7 +17,4 @@
 ## Engineering context
 
 9. Project OSRM, [Running OSRM](https://github.com/Project-OSRM/osrm-backend/wiki/Running-OSRM). Official documentation of CH and MLD workflows. Used as an example of public routing-engine design, not as proof that a particular commercial navigation provider uses CCH.
-10. Namgyu Jeon, [Latency-Critical Network Technologies for Autonomous Driving](https://github.com/Namgyu-Jeon/Latency-Critical-Network-Technologies-for-Autonomous-Driving). Structure and writing-style reference for this portfolio.
-11. Group C1 project archive, [5–30 km extension summary](../results/raw/scaling-5-to-30km.csv). Separate summary-only archive; provenance and reproducibility limits are described in [source provenance](../docs/source-provenance.md).
-
-Public web references were checked on 2026-12-02. No commercial provider's internal routing algorithm is inferred from the C1 timing results.
+10. Group C1 project archive, [5–30 km extension summary](../results/raw/scaling-5-to-30km.csv). Separate summary-only archive; provenance and reproducibility limits are described in [source provenance](../docs/source-provenance.md).

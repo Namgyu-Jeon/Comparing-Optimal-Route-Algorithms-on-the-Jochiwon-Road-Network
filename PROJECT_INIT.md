@@ -4,7 +4,7 @@ Initialized: 2026-12-02. The owner approved the portfolio brief and, separately,
 
 ## Approved brief
 
-Create an English-only personal technical-blog portfolio for Group C1's Jochiwon route-search project. Follow the structure and explanatory tone of the owner's earlier autonomous-driving network portfolio. Use the final presentation, linked video, live simulator, and team results. Attribute Namgyu Jeon's contribution to overall design and non-code work; do not claim individual application-code authorship.
+Create an English-only personal technical-blog portfolio for Group C1's Jochiwon route-search project. Use the final presentation, linked video, live simulator, and team results. Attribute Namgyu Jeon's contribution to overall design and non-code work; do not claim individual application-code authorship.
 
 The audience is a reader who wants to understand the problem, experimental choices, results, trade-offs, and the author's role. Success means that reader can follow the narrative and reach the relevant slides, video, simulator, source revision, and archived evidence.
 

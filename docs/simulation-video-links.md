@@ -1,16 +1,19 @@
-# Exploring the simulator
+# Simulator Guide
 
-- [Real-road experiments](https://dccs-309.vercel.app/study)
-- [Algorithm concept demonstrations](https://dccs-309.vercel.app/algorithms)
-- [Final presentation video](video-link.md)
-- [Final slides](final-presentation.pdf)
+## Algorithm Walkthroughs
 
-## Suggested sequence
+[Open the concept demonstrations](https://dccs-309.vercel.app/algorithms). Follow the cost updates on the small graph before moving to the real-road comparisons.
 
-1. Use the small concept examples to follow one algorithm at a time. Playback is intentionally separate from measured execution time.
-2. Compare small graphs with the 2 km road network to see the exhaustive DFS time limit.
-3. On the 5 km network, compare Route 2 with Route 3. The same map can favor CCH on one request and A* on another.
-4. On the traffic experiment's Route 2, compare congestion, closure, and both. Keep computation time separate from estimated vehicle travel time.
-5. Read the preparation table and the definitions behind the summary before comparing total costs.
+## Real-Road Experiments
 
-The live site is maintained by the team and can change. This portfolio's numeric claims use the pinned revision and local archived data identified in [source provenance](source-provenance.md), rather than assuming that every future live result will match.
+[Open the experiments](https://dccs-309.vercel.app/study).
+
+1. Compare the small graphs and the 2 km network to observe the exhaustive DFS timeout.
+2. Compare Routes 2 and 3 on the 5 km map to see when CCH or A* is faster.
+3. Use Route 2 in the traffic experiment to compare congestion, closure, and both.
+4. Under congestion, compare the original route's changed travel time with the new route.
+5. Under closure, compare CCH and LPA* on Routes 2 and 3.
+
+Calculation time is separate from playback speed. CCH preparation and update costs are defined in [measurement methodology](methodology.md).
+
+[Final video](video-link.md) · [Slides](final-presentation.pdf) · [Complete results](../results/result-summary.md)

@@ -118,7 +118,7 @@ The r2000 DFS value is a timeout, not completed execution. These saved route tra
 
 This is a separate summary archive, not part of the pinned main benchmark. Its 5 km graph contains 4,291 nodes rather than 4,006. The pairedMs column is the archived paired gap statistic, not the subtraction of the two displayed algorithm summary times. Individual paired runs, graph-generation code, and runtime metadata are unavailable in this archive.
 
-| Condition | Radius (km) | Nodes | Route distance (km) | Archived paired gap (ms) |
+| Condition | Radius (km) | Nodes | Route distance (km) | Recorded time difference (ms) |
 | --- | --- | --- | --- | --- |
 | fixed | 5 | 4291 | 6.5282919 | 0.21255 |
 | fixed | 6 | 4957 | 6.5282919 | 0.24105 |

@@ -1,29 +1,21 @@
-# Design decisions and personal contribution
+# Simulation Design
 
-## Start with an explanation the audience can follow
+## Explain the Algorithm Before Increasing the Graph
 
-I wanted the audience to understand why a method examines a road, not simply watch colored lines appear. The concept demonstrations therefore belong before the real-road experiments. They let me explain accumulated cost, a remaining-cost estimate, prepared shortcuts, and remembered search state on a graph small enough to follow.
+The concept view uses a small graph so each candidate and cost update can be followed. The real-road view then applies the methods to Jochiwon's network. This separates the algorithm's decision process from the additional complexity of a larger graph.
 
-For the real-road views, my requirements focused on distinguishing the current intersection, previously examined intersections, the current road, and the final route. Playback needed to be slow enough to explain while measured calculation time remained separate. Individual algorithm playback also made it easier to discuss one decision at a time.
+## Make Search States Visible
 
-## Separate route quality from search speed
+The display distinguishes the current intersection, previously examined intersections, the road being followed, and the final route. Individual playback allows one method to be examined at a time. Animation speed is controlled separately from calculation time so slower playback does not change the benchmark result.
 
-The two main outcome quantities were travel time and computation time. Distance remained necessary because a longer detour can be faster after congestion. Using the same base speed in the static experiment made the initial model easier to explain, but also meant that distance and travel time were proportional there.
+## Separate Route Quality from Calculation Cost
 
-## Add methods with different reuse strategies
+The experiment reports distance, estimated travel time, and calculation time. With a common normal speed, distance and travel time are proportional. Increased traffic costs break that relationship and can make a longer detour faster.
 
-CCH and LPA* broadened the original DFS/Dijkstra/A* comparison. CCH introduced preparation that can serve different route requests. LPA* introduced repair of a related search. I wanted these additions to explain the engineering trade-off rather than present A* as an algorithm that had simply become obsolete.
+## Compare Both Reuse Strategies
 
-## Use both favorable cases and counterexamples
+CCH reuses network preparation across requests. LPA* reuses an earlier search for a related planning problem. Long and short requests, closure, and combined traffic changes expose different costs of these two strategies.
 
-The long-route CCH result makes the benefit of preparation visible. The short-route result shows its limit. The closure and combined-traffic results do the same for search repair. A result that contradicts an initial expectation is useful when the timer boundaries and workload are clear.
+## Control Graph and Route Growth
 
-## What I would improve in the experiment design
-
-The growing-route track combines two effects: graph growth and route choice. The fixed-endpoint track helps, but I would make this distinction more prominent from the start. I would also replace the many-request projection with a measured batch that shares one traffic snapshot, and report total preparation and memory costs alongside search times.
-
-A rounded speedup without its measurement boundary is easy to misinterpret. I distinguish cold preparation, changed-cost updates, and prepared route search throughout the result analysis.
-
-## Responsibility
-
-My contribution was the overall project design and non-code work: problem framing, experimental direction, simulation and presentation requirements, result interpretation, the presentation script and materials, and technical documentation. Application coding was outside my personal contribution. This portfolio does not assign team implementation work to me individually.
+The fixed-endpoint track expands the available graph while preserving the route request. The growing-route track changes both. The extension summary reports three route-growth conditions so the timing trend can be interpreted alongside the requested route distance.

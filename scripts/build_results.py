@@ -89,7 +89,7 @@ def main():
              'This is a separate summary archive, not part of the pinned main benchmark. Its 5 km graph contains 4,291 nodes rather than 4,006. '
              'The pairedMs column is the archived paired gap statistic, not the subtraction of the two displayed algorithm summary times. '
              'Individual paired runs, graph-generation code, and runtime metadata are unavailable in this archive.', '',
-             table(['Condition', 'Radius (km)', 'Nodes', 'Route distance (km)', 'Archived paired gap (ms)'],
+             table(['Condition', 'Radius (km)', 'Nodes', 'Route distance (km)', 'Recorded time difference (ms)'],
                    [[r['condition'],r['km'],r['nodes'],r['routeKm'],r['pairedMs']] for r in extension]), '',
              '## 8. What was checked', '',
              f'- {len(runs):,} normal raw rows and {len(traffic_runs):,} traffic raw rows are archived.',
@@ -121,7 +121,7 @@ def main():
             rr=[r for r in rr if r['algorithm']==a]
             ax.plot([int(r['graph_nodes']) for r in rr],[float(r['median_ms']) for r in rr],'-o',label=NAMES[a],color=COLORS[a])
         ax.set(title=title,xlabel='Intersections in the graph',ylabel='Recorded search time (ms)');ax.grid(alpha=.18);ax.legend()
-    fig.suptitle('Graph size and route choice must be read together',fontsize=16)
+    fig.suptitle('Dijkstra and A*: graph-size comparison',fontsize=16)
     save(fig,'scaling-comparison.png')
 
     fig,axs=plt.subplots(1,2,figsize=(11,4.5),layout='constrained')
@@ -131,7 +131,7 @@ def main():
         bars=ax.bar(['A*','CCH'],vals,color=[COLORS['astar'],COLORS['cch']],width=.55)
         ax.bar_label(bars,fmt='%.4f ms',padding=5);ax.set_ylim(0,max(vals)*1.3)
         ax.set(title=f"Route {i+1}: {p['od']['straightM']/1000:.3f} km straight-line",ylabel='Prepared search time (ms)')
-    fig.suptitle('CCH can win or lose on the same map',fontsize=16)
+    fig.suptitle('A* and CCH on long and short routes',fontsize=16)
     save(fig,'cch-route-comparison.png')
 
     fig,ax=plt.subplots(figsize=(10,4.7),layout='constrained')
@@ -139,7 +139,7 @@ def main():
         rr=[next(r for r in traffic['summary'] if r['scenario']==s and r['algorithm']==a) for s in ['congestion','closure','both']]
         bars=ax.bar([i+(j-1)*.24 for i in range(3)],[r['searchMs'] for r in rr],width=.23,label=NAMES[a],color=COLORS[a])
         ax.bar_label(bars,fmt='%.2f',padding=3,fontsize=10)
-    ax.set_xticks(range(3),['Congestion','Closure','Both']);ax.set(ylabel='Changed-traffic response time (ms)',title='Reusing work has a cost: no universal winner');ax.legend();ax.set_ylim(0,4.2)
+    ax.set_xticks(range(3),['Congestion','Closure','Both']);ax.set(ylabel='Changed-traffic response time (ms)',title='Response time after traffic changes');ax.legend();ax.set_ylim(0,4.2)
     save(fig,'traffic-comparison.png')
 
     fig,ax=plt.subplots(figsize=(10,4.7),layout='constrained')
@@ -164,18 +164,18 @@ def main():
         for name,node in [('Start',congestion['od']['source']),('End',congestion['od']['target'])]:
             x,y=graph['lng'][node]*coslat,graph['lat'][node];ax.plot(x,y,'o',color='#111827',ms=6);ax.annotate(name,(x,y),xytext=(4,5),textcoords='offset points',fontweight='bold')
         ax.autoscale();ax.set_aspect('equal');ax.axis('off');ax.set_title(title)
-    fig.suptitle('Same road network, different travel-time costs',fontsize=17)
+    fig.suptitle('Route selection before and after congestion',fontsize=17)
     fig.supxlabel('Red: congestion-affected roads  |  Black: selected route\nMap data: OpenStreetMap contributors (ODbL) — openstreetmap.org/copyright',fontsize=10)
     save(fig,'jochiwon-detour.png')
 
     # Explore all archived workloads; do not select a fit as a complexity proof.
     fig,ax=plt.subplots(figsize=(10,5.2))
     fig.subplots_adjust(left=.15,right=.98,bottom=.16,top=.89)
-    conditions=[('fixed','Fixed endpoints','#64748b'),('growing','Longer routes with map growth','#2563eb'),('logarithmic_workload','Selected intermediate workload','#8854d0')]
+    conditions=[('fixed','Fixed endpoints','#64748b'),('growing','Longer routes with map growth','#2563eb'),('logarithmic_workload','Moderate route growth','#8854d0')]
     for condition,label,color in conditions:
         rr=[r for r in extension if r['condition']==condition]
         ax.plot([int(r['nodes']) for r in rr],[float(r['pairedMs']) for r in rr],'-o',label=label,color=color)
-    ax.set(xlabel='Intersections in the extension graph',ylabel='Archived paired time gap (ms)',title='The workload changes the apparent scaling trend')
+    ax.set(xlabel='Intersections in the extension graph',ylabel='Search-time difference (ms)',title='Effect of route selection on search-time differences')
     ax.grid(alpha=.18);ax.legend();save(fig,'extension-workloads.png')
     rr=[r for r in extension if r['condition']=='logarithmic_workload']
     x=[int(r['nodes']) for r in rr];z=[math.log(n) for n in x];y=[float(r['pairedMs']) for r in rr]
@@ -185,9 +185,9 @@ def main():
     fig,ax=plt.subplots(figsize=(10,5.2))
     fig.subplots_adjust(left=.15,right=.98,bottom=.16,top=.89)
     xx=[x[0]+(x[-1]-x[0])*i/150 for i in range(151)]
-    ax.plot(xx,[slope*math.log(a)+intercept for a in xx],'--',color='#8854d0',label=f'Logarithmic fit to this workload (R² = {r2:.3f})')
-    ax.scatter(x,y,s=42,color='#193c50',label='Archived paired gap',zorder=3)
-    ax.set(xlabel='Intersections in the extension graph',ylabel='Archived paired time gap (ms)',title='A* and Dijkstra: one selected 5–30 km workload');ax.grid(alpha=.18);ax.legend()
+    ax.plot(xx,[slope*math.log(a)+intercept for a in xx],'--',color='#8854d0',label=f'Logarithmic fit (R² = {r2:.3f})')
+    ax.scatter(x,y,s=42,color='#193c50',label='Recorded time difference',zorder=3)
+    ax.set(xlabel='Intersections in the extension graph',ylabel='Search-time difference (ms)',title='A* and Dijkstra: search-time difference');ax.grid(alpha=.18);ax.legend()
     save(fig,'extension-log-fit.png')
     (ROOT/'results/extension-fit.json').write_text(json.dumps({'model':'paired_gap_ms = a * ln(nodes) + b','condition':'logarithmic_workload','a':slope,'b':intercept,'r_squared':r2,'points':len(x),'scope':'descriptive fit to a summary archive; not an algorithmic complexity claim'},indent=2)+'\n',encoding='utf-8',newline='\n')
     print(f'Built 7 figures; {len(runs)} normal rows, {len(traffic_runs)} traffic rows, {len(extension)} extension summaries; descriptive fit R²={r2:.6f}.')
