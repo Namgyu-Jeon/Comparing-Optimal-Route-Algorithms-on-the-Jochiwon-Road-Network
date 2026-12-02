@@ -41,7 +41,3 @@ DFS revisits vertices through different path prefixes. CCH can process a vertex 
 ## Route Checks
 
 The saved normal log records no length mismatches against Dijkstra within the 0.01 m tolerance. All 135 traffic rows have successful status. These are checks on the tested inputs; they do not replace a general correctness proof.
-
-## Extension Dataset
-
-The 5–30 km file has 30 summary rows and a different graph snapshot. Only the summary is retained, so the plots and fit can be rebuilt but the original paired repetitions and runtime cannot be reconstructed. See [data sources](source-provenance.md).

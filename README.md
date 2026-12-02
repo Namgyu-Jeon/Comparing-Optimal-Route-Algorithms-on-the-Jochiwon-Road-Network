@@ -137,7 +137,6 @@ The diagram separates shared network preparation from a single planner's search 
 | A* versus CCH | Long and short requests on the same map | Compare prepared search with fresh search |
 | Traffic changes | Congestion, closure, and both | Compare recalculation and reuse |
 | Travel-time detour | Original and replanned routes | Show why a longer route can be faster |
-| 5–30 km extension | Graph size and route-growth conditions | Examine how workload choice changes the timing trend |
 
 The main benchmark has two tracks. One keeps the route endpoints fixed while expanding the surrounding graph. The other selects routes for each graph size. This distinction matters because a larger map and a longer requested route can have different effects on search work.
 
@@ -181,7 +180,7 @@ figures/                  Result graphs and road maps
 results/
   raw/                    Measurements and road-network data
   result-summary.md       Complete result tables
-simulation/README.md      Simulator guide
+docs/simulator-guide.md   Simulator guide
 references/references.md  Papers and data sources
 ```
 
@@ -362,31 +361,7 @@ The detour adds approximately **0.685 km** but saves approximately **8.70 minute
 
 A*, CCH, and LPA* return the same route cost in this scenario. Their difference is how long they take to calculate it. The travel-time saving comes from choosing a route for the changed costs.
 
-## 13. Extending the Network from 5 to 30 km
-
-The extension summary contains ten sizes and three route-selection conditions. Its graph has 4,291 intersections at 5 km and 64,680 at 30 km. This is a separate graph dataset from the main comparison, whose 5 km network has 4,006 intersections.
-
-![Timing gaps for three route-growth conditions](figures/extension-workloads.png)
-
-Source: [5–30 km extension summary](results/raw/scaling-5-to-30km.csv), using its `pairedMs` statistic for Dijkstra minus A* time.
-
-| Condition | Route distance, 5 → 30 km maps | Time gap, 5 → 30 km maps |
-| --- | --- | --- |
-| Fixed endpoints | Approximately 6.53 km throughout | 0.213 → 0.301 ms |
-| Growing route | 6.53 → 39.43 km | 0.215 → 6.073 ms |
-| Selected intermediate workload | 6.53 → 14.56 km | 0.211 → 0.921 ms |
-
-When the endpoints stay fixed, the timing gap levels off. When the requested route grows substantially, the gap increases much more. A larger network does not force a search to inspect every added road.
-
-![Logarithmic fit for the selected intermediate workload](figures/extension-log-fit.png)
-
-Source: the `logarithmic_workload` rows in the [extension summary](results/raw/scaling-5-to-30km.csv), with [fit coefficients](results/extension-fit.json).
-
-Fitting `gap = a × ln(node count) + b` to the intermediate workload gives **R² ≈ 0.991**. This describes those ten points. It does not establish O(log n) search time: the other route-selection conditions have different trends, and route length changes alongside graph size.
-
-The extension retains summary values only. Its `pairedMs` field cannot be reconstructed by subtracting the two displayed method summaries; the original paired repetitions and execution metadata are unavailable. The plots and fit can be rebuilt from the CSV, while the original benchmark execution requires additional records.
-
-## 14. Findings and Trade-offs
+## 13. Findings and Trade-offs
 
 | Method | Strength in this project | Cost or limitation |
 | --- | --- | --- |
@@ -400,15 +375,15 @@ Search time and examined vertices answer different questions. Vertex counts help
 
 A sub-millisecond saving has little visible effect on a single trip. Repeated across many requests, it can reduce total computation. For example, a 0.6 ms saving across 1,000 similar sequential calculations is approximately 0.6 seconds of accumulated work. Actual service throughput also depends on concurrency, update frequency, and other processing costs.
 
-## 15. Limitations
+## 14. Limitations
 
 - Speeds and traffic costs are simplified. The model does not include individual signals, turn penalties, pedestrian behavior, or live traffic predictions.
 - Traffic experiments use three fixed start/destination pairs and one changed snapshot per scenario. Closure choices that disconnect the endpoints are excluded.
 - Five repetitions provide a timing summary, but do not fully characterize sub-millisecond variation or performance across machines.
-- The growing-route track changes both graph size and route choice. The extension uses a different graph snapshot and has summary-only records.
+- The growing-route track changes both graph size and route choice, so its results do not isolate the effect of graph size alone.
 - The comparison does not measure national-scale service load, moving-start replanning, or memory use. CCH and LPA* are educational implementations rather than optimized industrial libraries.
 
-## 16. Future Work
+## 15. Future Work
 
 The next experiments should vary graph size and route distance independently. Expanding the graph with fixed endpoints, then changing endpoints within one graph, would make the two effects easier to measure.
 
@@ -418,12 +393,14 @@ For LPA*, a sequence of controlled changes would show how repair behaves over ti
 
 More realistic cost models would add road-specific speeds, turn costs, and signal delays. Fast search and accurate travel-time estimation are separate requirements: improving the search engine alone cannot correct an inaccurate traffic model. Public engines such as [OSRM](https://github.com/Project-OSRM/osrm-backend/wiki/Running-OSRM), which offers CH and MLD workflows, provide useful implementation references for further development.
 
-## 17. Project Materials and Contribution
+## 16. Project Materials and Contribution
 
 | Material | Link |
 | --- | --- |
 | Real-road simulator | [Open the application](https://dccs-309.vercel.app/study) |
 | Algorithm walkthroughs | [Concept demonstrations](https://dccs-309.vercel.app/algorithms) |
+| Simulator guide | [Experiment conditions](docs/simulator-guide.md) |
+| Simulation design | [Design choices](docs/design-decisions.md) |
 | Final video | [Watch](docs/video-link.md) |
 | Final slides | [PDF](docs/final-presentation.pdf) |
 | Initial proposal | [Midpoint report](docs/midpoint-report.pdf) |
@@ -432,7 +409,7 @@ More realistic cost models would add road-specific speeds, turn costs, and signa
 
 **Team C1:** Namgyu Jeon, Jisu Yang, and Minju Gi. My contribution covered the overall project design, experiment planning, simulation requirements, result analysis, and presentation materials. Application coding was handled by the team.
 
-## 18. Conclusion
+## 17. Conclusion
 
 The experiments show three ways to reduce route-search work: use cost information to avoid exhaustive enumeration, guide the search toward the destination, and reuse calculations across requests or traffic changes.
 
