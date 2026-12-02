@@ -1,51 +1,27 @@
-# Quality Gates
+# Portfolio quality gates
 
-Replace placeholders during project initialization. Commands must be non-interactive and deterministic by default.
+## Focused checks
 
-## Focused verification
-
-```text
-[FOCUSED_LINT_COMMAND]
-[FOCUSED_TEST_COMMAND]
+```sh
+python scripts/build_results.py
+python scripts/validate_portfolio.py
 ```
 
-Run focused checks while implementing. Include the directly changed behavior and the nearest regression boundary.
+## Full checks
 
-## Full verification
-
-Run once after the approved implementation scope is complete:
-
-```text
-[FULL_LINT_COMMAND]
-[FULL_TEST_COMMAND]
-[DEPENDENCY_HEALTH_COMMAND]
+```sh
+python scripts/validate_template.py
 git diff --check
 ```
 
-Also verify:
+Inspect all changed figures and PDF pages. Do not record human manual acceptance unless the owner performed it. No production dependency or deployed application is introduced by this portfolio.
 
-- UTF-8 and repository line-ending policy
-- internal documentation links
-- secrets, tokens, personal paths, and private identifiers
-- ignored caches, settings, databases, media, partial files, build output, and local tools
-- dependency locks and notices when dependencies changed
-- platform-specific regression coverage when shared code changed
+## Publication
 
-## Staged and publication gate
-
-Before an approved commit or push:
-
-```text
+```sh
 git status --short
 git diff --cached --name-status
 git diff --cached --check
 ```
 
-Review the entire staged diff. Confirm only approved files are staged and the base branch did not change.
-
-## Evidence language
-
-- Report exact commands, pass/fail, and test counts.
-- Distinguish “not run,” “automated,” “manually verified,” and “clean environment verified.”
-- A previous result is reusable only when no relevant code, configuration, lock, or environment changed afterward.
-- Do not convert absence of evidence into a compatibility or security claim.
+Review the full staged diff and approved file inventory. Preserve source hashes. Check private paths, credential patterns, excluded media, and unrelated files. Verify the remote feature branch matches local HEAD after an approved push; verify main still matches the recorded baseline. Never bypass the main-branch commit guard.

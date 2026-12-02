@@ -1,37 +1,10 @@
-# Development Guide
+# Portfolio maintenance
 
-## Delivery model
+1. Preserve the archived evidence. Use a new source revision and update provenance deliberately if results change.
+2. Edit the narrative with the owner's contribution and timer boundaries intact.
+3. Run `python scripts/build_results.py` when changing generated figures or result tables. Python 3 and matplotlib must already be available; do not install dependencies silently.
+4. Run `python scripts/validate_portfolio.py` and `python scripts/validate_template.py`.
+5. Inspect changed figures and exported PDF pages. Human owner review remains separate from automated checks.
+6. Review the full staged diff and run `git diff --cached --check` before an approved commit.
 
-Work in small milestones. Each milestone must state its goal, acceptance gate, exclusions, tests, manual checks, and Git authority. A milestone is not complete merely because code was written.
-
-## Architecture expectations
-
-- Separate user interface, application orchestration, domain rules, and infrastructure integrations when the project benefits from these boundaries.
-- Keep long-running or external operations away from interactive UI threads.
-- Exchange structured domain models across boundaries rather than raw third-party responses.
-- Centralize platform and environment differences behind testable interfaces.
-- Keep persistence migrations additive, testable, and failure-safe.
-
-Record the actual project design in [ARCHITECTURE.md](ARCHITECTURE.md) rather than forcing these suggestions onto every project.
-
-## Branch and review policy
-
-1. Synchronize and verify the approved base branch.
-2. Create one clearly named feature, fix, build, or docs branch.
-3. Preserve unrelated working-tree changes.
-4. Implement and verify one coherent scope.
-5. Review staged files and staged diff before committing.
-6. Use normal push; never force-push unless separately authorized for an exact recovery case.
-7. Prefer Draft PR while manual or external validation remains.
-8. After merge, fast-forward local main and rerun the agreed post-merge gate.
-
-## Change control
-
-New production dependencies, external binaries, migrations, platform permissions, release publication, and repository visibility changes require explicit review. Use the matching playbook under `docs/ai/playbooks/`.
-
-## Documentation duties
-
-- Update `DECISIONS.md` for durable policy or architecture choices.
-- Update `CHANGELOG.md` for completed milestones and user-visible changes.
-- Update `TESTING.md` when commands, fixtures, or manual procedures change.
-- Update `CURRENT_STATE.md` so a new session can resume without relying on chat history.
+Use a feature branch. Commit, push, Draft PR, merge, and release have separate authority. Do not write to the team repository or force-push. The active project definition is [PROJECT_INIT.md](../PROJECT_INIT.md).

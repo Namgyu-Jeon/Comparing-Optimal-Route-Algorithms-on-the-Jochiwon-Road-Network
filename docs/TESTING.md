@@ -1,38 +1,16 @@
-# Testing Strategy
+# Verification record
 
-## Deterministic default suite
+## Automated package checks
 
-Default tests must not depend on real user data, credentials, production databases, paid services, live media, or mutable third-party content. Use temporary directories, isolated settings, fakes, and explicit platform fixtures.
+- `python scripts/build_results.py`: rebuilds five figures and tables from archived data; checks normal and traffic row counts, the archived mismatch log, and traffic statuses. It does not run the simulator.
+- `python scripts/validate_portfolio.py`: checks local Markdown links, nine archive hashes, five repetitions per normal route/method group, 150 published timing medians against the raw records, private-path patterns, and unexpected files.
+- `python scripts/validate_template.py`: inherited instruction, encoding, link, and artifact checks. Approved PNG figures are the project-specific artifact exception.
+- `git diff --cached --check`: whitespace check before commit.
 
-## Test layers
+## Visual inspection
 
-| Layer | Purpose | Command |
-|---|---|---|
-| Static | Formatting, lint, types, schemas | `[STATIC_COMMAND]` |
-| Unit | Domain success, failure, and boundaries | `[UNIT_COMMAND]` |
-| Integration | Owned adapters and temporary persistence | `[INTEGRATION_COMMAND]` |
-| UI | Critical interaction, keyboard, focus, rendering | `[UI_COMMAND]` |
-| Full | Deterministic repository gate | `[FULL_COMMAND]` |
+The five generated figures, all 24 final-slide PDF pages, and all three proposal PDF pages were rendered and inspected by the agent. This is not human manual acceptance. Live simulator HTTP reachability was checked; a new end-to-end simulation benchmark and a cross-machine timing study were not performed.
 
-Put exact runnable commands in [ai/QUALITY_GATES.md](ai/QUALITY_GATES.md).
+## Human review
 
-## Manual verification
-
-Manual evidence is required for behavior automation cannot establish reliably, such as real operating-system integration, installation, hardware, external-service behavior, visual quality, or clean-machine compatibility.
-
-Record:
-
-- environment and version;
-- exact scenario without private data;
-- expected and actual result;
-- screenshots or logs after redaction;
-- limitations not tested.
-
-## Test isolation checklist
-
-- [ ] Temporary settings and data directories
-- [ ] No real user database or downloads
-- [ ] No hidden dependence on machine locale, path, or installed tools
-- [ ] Explicit platform fixture for platform-specific expectations
-- [ ] Late responses and cancellation covered where applicable
-- [ ] Existing state preserved on failure
+Pending owner review of the English narrative and publication branch. No human manual-verification pass is asserted.

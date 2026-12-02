@@ -39,3 +39,13 @@ coverage/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Portfolio exclusions
+*.pyc
+.next/
+*.mp4
+*.mov
+*.MOV
+*.zip
+~$*
+preview/
