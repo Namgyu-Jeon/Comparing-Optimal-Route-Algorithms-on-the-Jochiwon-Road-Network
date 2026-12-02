@@ -18,3 +18,8 @@
 
 9. Project OSRM, [Running OSRM](https://github.com/Project-OSRM/osrm-backend/wiki/Running-OSRM). Official documentation of CH and MLD workflows. Used as an example of public routing-engine design, not as proof that a particular commercial navigation provider uses CCH.
 10. Group C1 project archive, [5–30 km extension summary](../results/raw/scaling-5-to-30km.csv). Separate summary-only archive; provenance and reproducibility limits are described in [source provenance](../docs/source-provenance.md).
+
+## Supporting concepts
+
+11. UC Berkeley CS188, [Informed Search, Note 3](https://inst.eecs.berkeley.edu/~cs188/archive/fa23/assets/notes/cs188-fa23-note03.pdf), Fall 2023. Admissibility, consistency, and the conditions for A* graph-search optimality.
+12. Cornell CS2110, [Shortest Paths](https://www.cs.cornell.edu/courses/cs2110/2026sp/lectures/lec23/), Spring 2026. Priority-queue costs and the distinction between shortest-path correctness and runtime analysis.
