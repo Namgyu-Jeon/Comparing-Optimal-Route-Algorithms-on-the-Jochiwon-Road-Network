@@ -1,27 +1,9 @@
-# Portfolio quality gates
+# Documentation Checks
 
-## Focused checks
+- Check local Markdown links and figure references.
+- Verify saved measurement hashes and numeric result tables using local maintenance tools.
+- Confirm no application or analysis source files and no team-implementation links are distributed.
+- Inspect staged files and run `git diff --cached --check`.
+- Keep the main-branch commit guard enabled. Use a feature branch and an approved PR merge.
 
-```sh
-python scripts/build_results.py
-python scripts/validate_portfolio.py
-```
-
-## Full checks
-
-```sh
-python scripts/validate_template.py
-git diff --check
-```
-
-Inspect all changed figures and PDF pages. Do not record human manual acceptance unless the owner performed it. No production dependency or deployed application is introduced by this portfolio.
-
-## Publication
-
-```sh
-git status --short
-git diff --cached --name-status
-git diff --cached --check
-```
-
-Review the full staged diff and approved file inventory. Preserve source hashes. Check private paths, credential patterns, excluded media, and unrelated files. Verify the remote feature branch matches local HEAD after an approved push; verify main still matches the recorded baseline. Never bypass the main-branch commit guard.
+Maintenance tools are kept outside the distributed repository. Human content acceptance is a separate check.

@@ -4,7 +4,7 @@
 
 Team C1: Namgyu Jeon, Jisu Yang, and Minju Gi.
 
-The implementation and main measurements come from [DCCS309 revision 8af1da9](https://github.com/cocojisoo/DCCS309/tree/8af1da9b4cb3c76c30a0fba58e74c6b32f0f5fbd). The local filenames map to the source paths below. [File hashes](../results/source-manifest.json) identify the copies used by the analysis.
+The implementation and main measurements come from DCCS309 revision 8af1da9. The local filenames map to the source paths below. [File hashes](../results/source-manifest.json) identify the copies used by the analysis.
 
 | Local file under results/raw/ | Original upstream path |
 | --- | --- |

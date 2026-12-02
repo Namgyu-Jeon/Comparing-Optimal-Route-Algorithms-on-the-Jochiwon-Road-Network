@@ -10,7 +10,6 @@ The audience is a reader who wants to understand the problem, experimental choic
 
 ## Architecture and source of truth
 
-The root README is the narrative. `docs/methodology.md` defines the measurements; `docs/source-provenance.md` maps evidence; `results/raw/` preserves public upstream data; `scripts/build_results.py` rebuilds figures and tables. These documents are the project specification. Avoid creating another product specification with conflicting copies of the same decisions.
 
 The repository is documentation and analysis, not a deployed application. It has no runtime service, database, credentials, or production dependency changes. The analysis script uses Python and an already available matplotlib installation. The validator uses only the Python standard library.
 
@@ -29,3 +28,5 @@ No original team checkout, team branch, team main, existing source artifact, or 
 Use the owner's `Namgyu-Jeon/ai-assisted-project-workflow-template` when creating the new repository. Map its project documents to the evidence and specification above rather than repeating the requirements interview. A feature branch holds portfolio changes. New repository creation, commit, push, Draft PR, and merge require their respective explicit owner approvals. The requested final visibility is public; existing repository visibility is not changed.
 
 Do not apply the workflow template's software license to the team's slides, data, or application. Preserve the source and data attribution in `docs/source-provenance.md`.
+
+Application and analysis source code are excluded from distribution. Check local links, saved measurement hashes, numeric tables, and staged changes before publishing.

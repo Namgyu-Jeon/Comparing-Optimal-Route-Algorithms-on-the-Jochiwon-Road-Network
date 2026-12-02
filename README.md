@@ -4,7 +4,7 @@
 
 [Watch the final presentation](https://drive.google.com/file/d/1xjkjP-UkecN_3OVRdx2L8jkakYuLYRuF/view?usp=sharing)
 
-[Interactive simulator](https://dccs-309.vercel.app/study) · [Slides](docs/final-presentation.pdf) · [Team source code](https://github.com/cocojisoo/DCCS309)
+[Interactive simulator](https://dccs-309.vercel.app/study) · [Slides](docs/final-presentation.pdf)
 
 ---
 
@@ -125,8 +125,7 @@ figures/                  Result graphs and road maps
 results/
   raw/                    Measurements and road-network data
   result-summary.md       Complete result tables
-scripts/                  Analysis and figure generation
-simulation/README.md      Simulator source and execution guide
+simulation/README.md      Simulator guide
 references/references.md  Papers and data sources
 ```
 
@@ -343,7 +342,6 @@ More realistic cost models would add road-specific speeds, turn costs, and signa
 | Final video | [Watch](docs/video-link.md) |
 | Final slides | [PDF](docs/final-presentation.pdf) |
 | Initial proposal | [Midpoint report](docs/midpoint-report.pdf) |
-| Implementation used for the results | [Team source](https://github.com/cocojisoo/DCCS309/tree/8af1da9b4cb3c76c30a0fba58e74c6b32f0f5fbd) |
 | Complete result tables | [Results](results/result-summary.md) |
 | Data and source details | [Sources](docs/source-provenance.md) |
 

@@ -1,6 +1,6 @@
 # Result summary
 
-These are archived measurements from the team repository, not new benchmark runs. Computation times below are in milliseconds; vehicle travel times have their own units. Tables and figures are rebuilt by `scripts/build_results.py`.
+These are archived measurements from the team repository, not new benchmark runs. Computation times below are in milliseconds; vehicle travel times have their own units. The tables and figures use the measurements in `results/raw/`.
 
 ## 1. Growing-route benchmark
 
