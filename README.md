@@ -8,7 +8,7 @@ I designed this project around a question that sounds simple: **what makes one r
 
 Our team compared DFS-based exhaustive enumeration, Dijkstra, A*, Customizable Contraction Hierarchies (CCH), and Lifelong Planning A* (LPA*) on an OpenStreetMap-derived road network around Jochiwon, South Korea. Some of the most useful results were the exceptions: a prepared CCH search could be much faster than A*, yet lose on a short route in the same map. Reusing a previous search with LPA* could help after a closure, yet cost more than starting again in another scenario.
 
-My responsibility covered the overall project design and the non-code work: defining the problem, shaping the experiments and simulation requirements, interpreting results, preparing the presentation, and responding to questions. The application implementation was team work outside my personal coding contribution. This repository documents the design and what I learned from the evidence.
+My responsibility covered the overall project design and the non-code work: defining the problem, shaping the experiments and simulation requirements, interpreting results, and preparing the project materials. The application implementation was team work outside my personal coding contribution. This repository documents the design and what I learned from the evidence.
 
 ## Contents
 
@@ -25,7 +25,7 @@ My responsibility covered the overall project design and the non-code work: defi
 11. [Experiment 4: responding to changed traffic](#11-experiment-4-responding-to-changed-traffic)
 12. [Experiment 5: a longer route with a shorter travel time](#12-experiment-5-a-longer-route-with-a-shorter-travel-time)
 13. [Key findings and trade-offs](#13-key-findings-and-trade-offs)
-14. [Questions that changed my interpretation](#14-questions-that-changed-my-interpretation)
+14. [Measurement interpretation and scalability](#14-measurement-interpretation-and-scalability)
 15. [Limitations](#15-limitations)
 16. [What I would test next](#16-what-i-would-test-next)
 17. [Project materials and my contribution](#17-project-materials-and-my-contribution)
@@ -80,7 +80,9 @@ An important distinction: the DFS experiment **enumerates simple paths** to look
 
 For A*, the hint must match the cost being optimized. A straight-line distance is appropriate as a distance lower bound. For travel time, it must be converted into a safe time lower bound, such as distance divided by an upper bound on speed. Our traffic model only increases costs or closes roads relative to its base-speed model. A real network with varying speeds needs a corresponding lower-bound design.
 
-CCH's shortcuts are stored summaries of paths, not new physical roads. LPA*'s memory is the state of an earlier search, not a cache of every possible driver's route. The [CCH paper](https://arxiv.org/abs/1402.0402) and [LPA* paper](https://idm-lab.org/bib/abstracts/papers/aij04.pdf) provide the underlying methods; our application is an educational implementation.
+CCH's shortcuts are stored summaries of paths, not new physical roads. LPA*'s memory is the state of an earlier search, not a cache of every possible driver's route. The original [Dijkstra paper](https://ir.cwi.nl/pub/9256/9256D.pdf), [A* paper](https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/PublishedPapers/astar.pdf), [CCH paper](https://arxiv.org/abs/1402.0402), and [LPA* paper](https://idm-lab.org/bib/abstracts/papers/aij04.pdf) provide the underlying methods; our application is an educational implementation.
+
+On the small teaching graph, exhaustive DFS performs 37 visits while completing six routes; Dijkstra uses eight visits and A* seven. CCH's prepared route search examines five distinct intersections, and the illustrated LPA* update after the D–F cost change takes four repair steps versus seven for a fresh A* search. These are teaching examples, not real-road benchmark aggregates. A CCH distinct-vertex count and an LPA* repair-step count also describe different kinds of work.
 
 ## 5. Simulation Design
 
@@ -171,6 +173,8 @@ Examine whether directing exploration toward the destination reduces work, while
 
 ![Dijkstra and A* growth comparison with fixed and varying route endpoints](figures/scaling-comparison.png)
 
+Source: [archived normal summary](results/raw/normal-summary.csv), tracks 1 and 2. Times are medians across route-level five-run medians.
+
 ### Results
 
 The following values are from the growing-route aggregate benchmark, not the individual presentation animation:
@@ -188,7 +192,35 @@ At 4,006 intersections, A* is about **2.82 times faster** in this aggregate. Its
 
 The fixed-endpoint panel and varying-endpoint panel answer different questions. In the second, both graph size and the route request change. It would be too strong to attribute the whole time difference to input size alone.
 
-These measurements also do **not** establish logarithmic running time or a logarithmically growing time gap. A plot's appearance, a logarithmic axis, and an algorithm's complexity are different claims. I keep the measured points on ordinary axes and avoid fitting a curve to a desired conclusion.
+These measurements also do **not** establish logarithmic running time or a logarithmically growing time gap. A plot's appearance, a logarithmic axis, and an algorithm's complexity are different claims. The original ladder is shown on ordinary axes; the extension below is analyzed separately and includes a descriptive curve fit.
+
+### Individual Route Results and Aggregate Results
+
+The selected route shown in the simulator has a different timing distribution from an aggregate across several routes:
+
+| Selected route | Dijkstra | A* | Difference |
+| --- | --- | --- | --- |
+| 10 nodes, Route 1 | 0.0294 ms | 0.0280 ms | 0.0014 ms |
+| 80 nodes, Route 1 | 0.0099 ms | 0.0085 ms | 0.0014 ms |
+| 1,573 nodes, Route 1 | 0.7073 ms | 0.1036 ms | 0.6037 ms |
+
+The last row explains the approximately sevenfold speedup in the selected 2 km example. It does not mean every request on that graph is seven times faster. The aggregate 2 km values above give a smaller ratio of about 2.22. Source: the saved [10-node](results/raw/demo-n10.json), [500 m](results/raw/demo-r500.json), and [2 km](results/raw/demo-r2000.json) route traces. The 500 m screen rounds the individual method times to about 0.010 and 0.008 ms; subtracting those rounded values gives approximately 0.002 ms, whereas the unrounded archived gap is approximately 0.0014 ms.
+
+### Extending the Map from 5 to 30 km
+
+An additional project archive contains summary results for ten sizes between 5 and 30 km, with three workload choices. This is a separate extension dataset: its 5 km graph has 4,291 intersections, compared with 4,006 in the pinned main benchmark. I keep the two datasets separate.
+
+![Three workloads on the archived 5–30 km extension](figures/extension-workloads.png)
+
+Source: [extension summary CSV](results/raw/scaling-5-to-30km.csv), using the archived `pairedMs` time-gap statistic for each workload. The direction of the gap is Dijkstra minus A*; the underlying paired-run aggregation cannot be reconstructed from this summary alone.
+
+With fixed endpoints, the route remains approximately 6.53 km long, and the archived gap changes from about 0.213 to 0.301 ms. In the growing-route condition, route length rises from about 6.53 to 39.43 km, and the gap grows from about 0.215 to 6.073 ms. The selected intermediate workload increases route length to about 14.56 km and has a gap from about 0.211 to 0.921 ms.
+
+![Descriptive logarithmic fit for the selected intermediate workload](figures/extension-log-fit.png)
+
+Source: the `logarithmic_workload` rows in the same [summary CSV](results/raw/scaling-5-to-30km.csv); [recomputed fit coefficients](results/extension-fit.json). The fitted model is `gap = a × ln(node count) + b`, with R² approximately 0.991 over these ten points.
+
+The fit describes this selected workload. It does not establish O(log n) running time for A* or a universal logarithmic time gap. Both route characteristics and graph size vary, and the other workloads produce different trends. This archive retains summary values, but not the original paired repetitions, complete graph-generation procedure, or runtime metadata. The fit can be reproduced from the CSV; the original extended benchmark cannot be independently rerun from the retained files alone.
 
 ## 10. Experiment 3: CCH on Long and Short Requests
 
@@ -197,6 +229,8 @@ These measurements also do **not** establish logarithmic running time or a logar
 Use the same 4,006-intersection map to ask whether a prepared hierarchy benefits every request equally.
 
 ![A* and CCH search times for two routes in the same map](figures/cch-route-comparison.png)
+
+Source: [saved 5 km route traces](results/raw/demo-r5000.json). CCH preparation is excluded from these search times.
 
 ### Results from the Saved Presentation Traces
 
@@ -233,6 +267,8 @@ Compare three responses to the same changed cost snapshot: search again with A*,
 
 ![Changed-traffic response time for A*, CCH and LPA*](figures/traffic-comparison.png)
 
+Source: [traffic summary](results/raw/traffic-index.json), independently checked against the [135 raw traffic rows](results/raw/traffic-runs.csv).
+
 ### Aggregate Results Across Three Routes
 
 | Changed condition | A* | CCH update + search | LPA* repair |
@@ -243,7 +279,16 @@ Compare three responses to the same changed cost snapshot: search again with A*,
 
 The aggregate does not support the statement that CCH or LPA* is always faster after a traffic change. CCH has the lowest aggregate time in the closure scenario; A* has the lowest in the other two.
 
-The saved Route 2 demonstration tells a more specific story. Under closure, LPA* takes **0.5749 ms**, CCH **0.9938 ms**, and A* **2.7619 ms**. Under congestion and closure together, A* takes **1.1786 ms**, CCH **1.4859 ms**, and LPA* **3.4264 ms**. Those are saved demonstration values, not the three-route aggregate.
+The selected-route results make the changes in ranking easier to see:
+
+| Selected condition | A* | CCH | LPA* | Lowest recorded time |
+| --- | --- | --- | --- | --- |
+| Route 2, congestion | 2.3241 ms | 1.8460 ms | 1.5858 ms | LPA* |
+| Route 2, closure | 2.7619 ms | 0.9938 ms | 0.5749 ms | LPA* |
+| Route 2, both | 1.1786 ms | 1.4859 ms | 3.4264 ms | A* |
+| Route 3, closure | 1.2630 ms | 1.0593 ms | 1.5653 ms | CCH |
+
+These are saved route demonstrations, not the three-route aggregate. In the closure scenario, LPA* is about **0.419 ms** faster than CCH on Route 2, while CCH is about **0.506 ms** faster than LPA* on Route 3. The distinction is between repairing a particular prior search and updating a prepared hierarchy; neither strategy wins every request. Sources: [Route 2](results/raw/traffic-route-2.json) and [Route 3](results/raw/traffic-route-3.json).
 
 ### Interpretation
 
@@ -264,6 +309,8 @@ Explain the difference between the shortest-distance route and the fastest route
 Map data: © OpenStreetMap contributors, available under the [ODbL](https://www.openstreetmap.org/copyright). The map is drawn from the archived team graph; red roads have increased costs in this scenario.
 
 ![Estimated vehicle travel time before and after congestion](figures/travel-time-detour.png)
+
+Source for both figures: the normal route, changed costs, and replanned route in the [Route 2 traffic snapshot](results/raw/traffic-route-2.json), drawn on the [archived road graph](results/raw/road-graph.json).
 
 | Route 2 choice | Road distance | Estimated vehicle travel time |
 | --- | --- | --- |
@@ -287,32 +334,40 @@ This is a travel-cost result, not a claim that one search method produces a shor
 
 What matters is the workload: graph structure, route distance, change location, number of future requests, and which costs are included. “Best algorithm” is incomplete without these conditions.
 
-## 14. Questions That Changed My Interpretation
+## 14. Measurement Interpretation and Scalability
 
-Preparing the presentation and answering questions made me revisit how results should be explained.
+### A Small Timing Difference Needs Context
 
-**Did the CCH speedup include preparation?** No. The normal demonstration uses a prepared search. The preparation numbers exist separately; omitting them from the discussion would overstate the result.
+The 0.001–0.002 ms gaps in the smallest route examples are too small to establish a robust ranking on their own. Five repeated measurements provide a compact summary, but do not eliminate scheduler noise, runtime warm-up effects, timer limitations, or differences between machines. Examined intersections help explain the search behavior; elapsed time measures its practical cost. Both are useful, and neither replaces the other.
 
-**Was the 100-request example actually executed?** The many-request table calculates an estimate from measured component times. It demonstrates a cost model, not a real service benchmark. I now make that distinction explicit.
+A 0.6 ms saving per request is small for one driver. Across 1,000 similar sequential calculations, the arithmetic saving would be approximately 0.6 seconds of aggregate computation, before considering concurrency and service overhead. That is a workload-cost illustration, not a measured end-to-end latency improvement. A service-level claim needs an actual load experiment.
 
-**Did a larger map alone cause A* to improve relative to Dijkstra?** The growing-route experiment also changes the requested endpoints. The fixed-endpoint experiment is necessary to discuss graph growth more carefully.
+### A* Needs a Lower Bound in the Correct Unit
 
-**Does a graph that looks logarithmic establish logarithmic complexity?** No. The recorded samples do not establish such a claim. A defensible scaling study would require additional sizes, controlled workloads, uncertainty estimates, and a justified analysis.
+When the objective is travel time, a safe estimate can be written as `h(v) = straight-line distance(v, goal) / maximum modeled speed`. Provided no modeled edge can be traversed faster than that upper speed bound allows, the estimate does not exceed the true remaining minimum time. Nonnegative waiting or congestion costs do not invalidate that lower bound; a faster permitted road can require changing the bound.
 
-**Do fewer visited intersections guarantee less time?** No. Each method performs different work per visit. CCH's shortcut updates and LPA*'s consistency maintenance are examples of work that a vertex count alone does not capture.
+Our base speed is 30 km/h and traffic events only increase costs or make roads unavailable. The implementation additionally scales the geometric estimate by 0.999. Real roads can have different speeds, so using distance alone while optimizing seconds would mix units. The road geometry and cost model must also respect the assumed lower bound.
 
-These questions made the project more useful to me. Explaining a result requires stating what was measured, what was left outside the timer, and which conclusion the experiment can actually support.
+### Preparation Has to Be Amortized
+
+CCH's useful work is shared network information, not one finished route copied to every user. Each start/goal request still runs a route search. For a common metric, preparation can be paid once and reused; after a traffic update, customization has to be accounted for again. Request count, request lengths, update frequency, and memory use determine whether that reuse pays off. Many users create an opportunity for reuse, not a guarantee that CCH is always fastest.
+
+LPA* retains search state for a related planning problem. A separate user can have a separate LPA* planner, but those planners do not automatically share one universal search state. Our traffic experiment fixes each start and goal while changing costs; it does not benchmark vehicles moving their start positions continuously.
+
+### Graph Size Is Only One Part of the Input
+
+The number of vertices and edges, the route request, the heuristic, and the changed-cost pattern all affect the work. The fixed-endpoint and growing-route tracks address different workloads. The 5–30 km archive reinforces this distinction: changing how route length grows changes the shape of the timing-gap curve. A high R² for one logarithmic fit measures agreement with those sampled points, not the asymptotic complexity of either search algorithm.
 
 ## 15. Limitations
 
-- The largest radial benchmark has 4,006 intersections. We did not measure a national-scale routing service.
+- The pinned main benchmark reaches 4,006 intersections; a separate extension summary reaches 64,680. The extension lacks the full original run archive, and neither dataset measures a national-scale routing service.
 - The graph uses real road geometry, but speeds and traffic changes are simplified. Real speed limits, signals, turn penalties, incident predictions, and driver behavior are not modeled as a complete traffic system.
 - The traffic comparison covers three routes and one normal-to-changed snapshot per scenario, with repeated measurements. It is not a continuous stream of changing traffic events.
 - Graph size and route characteristics vary together in the growing-route track.
 - Five measurements per route do not fully characterize sub-millisecond runtime variation. No confidence intervals or cross-machine study are reported here.
 - Preparation and memory costs are not part of every timing comparison. We did not establish a general break-even request count.
 - Dijkstra agreement checks are useful regression evidence, not exhaustive independent verification of all algorithm cases.
-- The saved demonstration timings and aggregate benchmark timings come from different measurement paths. They should not be mixed into a single empirical ranking.
+- The saved route demonstrations, aggregate benchmark, and 5–30 km extension come from different measurement paths. They should not be stitched into a single empirical ranking.
 - The team's educational implementations should not be treated as performance benchmarks of optimized industrial CCH or LPA* libraries.
 
 ## 16. What I Would Test Next
@@ -341,7 +396,7 @@ The broader engineering direction is to combine good cost models with efficient 
 | Derived tables and raw results | [Results](results/result-summary.md) |
 | Experiment and communication design | [Design decisions](docs/design-decisions.md) |
 
-I led the project design and non-code work. This included deciding what the audience should learn, translating that goal into experiments, specifying readable simulation states, organizing the presentation, and examining the questions that followed. I do not claim the application code as my individual implementation. The simulator and its recorded results are team deliverables.
+I led the project design and non-code work. This included deciding what the audience should learn, translating that goal into experiments, specifying readable simulation states, organizing the presentation, and documenting the technical interpretation of the results. I do not claim the application code as my individual implementation. The simulator and its recorded results are team deliverables.
 
 The linked midpoint report is an early proposal. The final project expanded beyond its original scope, particularly through the CCH and LPA* comparisons. Its planned methods should not be read as a description of every final implementation detail.
 

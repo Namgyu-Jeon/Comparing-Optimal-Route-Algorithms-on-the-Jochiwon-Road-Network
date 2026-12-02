@@ -1,6 +1,6 @@
 # Portfolio project definition
 
-Initialized: 2026-12-02. The owner approved the portfolio brief and, separately, public repository creation, a feature-branch commit, push, and Draft PR. Human content review and merge remain pending.
+Initialized: 2026-12-02. The owner approved the portfolio brief and, separately, public repository creation, a feature-branch commit, push, and Draft PR. The initial content was merged through PR #1. The owner subsequently approved final revisions, shortening the repository name, a second main-branch merge, and a private Korean translation repository. Human manual acceptance is not asserted.
 
 ## Approved brief
 

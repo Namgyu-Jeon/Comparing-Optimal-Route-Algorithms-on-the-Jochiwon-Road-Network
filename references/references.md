@@ -9,12 +9,15 @@
 
 ## Algorithm research
 
-5. Julian Dibbelt, Ben Strasser, and Dorothea Wagner, [Customizable Contraction Hierarchies](https://arxiv.org/abs/1402.0402), 2014, revised 2015. Preparation, weight customization, and prepared shortest-path search.
-6. Sven Koenig, Maxim Likhachev, and David Furcy, [Lifelong Planning A*](https://idm-lab.org/bib/abstracts/papers/aij04.pdf), Artificial Intelligence, 2004. Incremental search and reuse of a previous search state for related planning problems.
+5. E. W. Dijkstra, [A Note on Two Problems in Connexion with Graphs](https://ir.cwi.nl/pub/9256/9256D.pdf), Numerische Mathematik, 1959. Source for the shortest-path method.
+6. Peter E. Hart, Nils J. Nilsson, and Bertram Raphael, [A Formal Basis for the Heuristic Determination of Minimum Cost Paths](https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/PublishedPapers/astar.pdf), 1968. Source for A* and heuristic minimum-cost search.
+7. Julian Dibbelt, Ben Strasser, and Dorothea Wagner, [Customizable Contraction Hierarchies](https://arxiv.org/abs/1402.0402), 2014, revised 2015. Preparation, weight customization, and prepared shortest-path search.
+8. Sven Koenig, Maxim Likhachev, and David Furcy, [Lifelong Planning A*](https://idm-lab.org/bib/abstracts/papers/aij04.pdf), Artificial Intelligence, 2004. Incremental search and reuse of a previous search state for related planning problems.
 
 ## Engineering context
 
-7. Project OSRM, [Running OSRM](https://github.com/Project-OSRM/osrm-backend/wiki/Running-OSRM). Official documentation of CH and MLD workflows. Used as an example of public routing-engine design, not as proof that a particular commercial navigation provider uses CCH.
-8. Namgyu Jeon, [Latency-Critical Network Technologies for Autonomous Driving](https://github.com/Namgyu-Jeon/Latency-Critical-Network-Technologies-for-Autonomous-Driving). Structure and writing-style reference for this portfolio.
+9. Project OSRM, [Running OSRM](https://github.com/Project-OSRM/osrm-backend/wiki/Running-OSRM). Official documentation of CH and MLD workflows. Used as an example of public routing-engine design, not as proof that a particular commercial navigation provider uses CCH.
+10. Namgyu Jeon, [Latency-Critical Network Technologies for Autonomous Driving](https://github.com/Namgyu-Jeon/Latency-Critical-Network-Technologies-for-Autonomous-Driving). Structure and writing-style reference for this portfolio.
+11. Group C1 project archive, [5–30 km extension summary](../results/raw/scaling-5-to-30km.csv). Separate summary-only archive; provenance and reproducibility limits are described in [source provenance](../docs/source-provenance.md).
 
 Public web references were checked on 2026-12-02. No commercial provider's internal routing algorithm is inferred from the C1 timing results.

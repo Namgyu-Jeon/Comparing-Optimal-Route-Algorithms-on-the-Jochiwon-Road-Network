@@ -2,28 +2,21 @@
 
 [Watch the Group C1 final presentation on Google Drive](https://drive.google.com/file/d/1xjkjP-UkecN_3OVRdx2L8jkakYuLYRuF/view?usp=sharing)
 
-The owner-provided link is used instead of storing the video in Git. Playback access depends on the video's Google Drive sharing permissions.
+The video is linked rather than stored in Git. Its owner-provided Drive page identifies the file as the Group C1 final presentation. Playback access remains governed by its sharing permissions.
 
-## Approximate chapters
+## Scene guide
 
-| Start | Topic |
+| Sequence | Content to watch |
 | --- | --- |
-| 00:00 | Project question and overview |
-| 01:02 | Computation time, distance, and travel time |
-| 03:46 | DFS-based route enumeration |
-| 05:36 | Dijkstra |
-| 07:32 | A* and its remaining-cost estimate |
-| 10:29 | CCH preparation and route search |
-| 13:09 | LPA* and search-state reuse |
-| 15:19 | Real-road experiment setup |
-| 16:19 | Small graphs and the 0.5 km network |
-| 17:17 | The 2 km road network |
-| 19:10 | A* and CCH on a longer route |
-| 20:10 | Preparation cost and the short-route counterexample |
-| 22:08 | Congestion: the longer but faster detour |
-| 23:01 | Road closure |
-| 23:58 | Congestion and closure together |
-| 26:08 | CCH and LPA* compared |
-| 27:29 | Limitations and future directions |
+| 1 | Project problem, route quality, computation time, and travel time |
+| 2 | Small-graph walkthroughs: DFS, Dijkstra, A*, CCH, and LPA* |
+| 3 | The 10-node, 500 m, and 2 km real-road examples |
+| 4 | A* versus CCH: the long request and the nearby destination on the 5 km map |
+| 5 | Route 2 congestion: keeping the old route versus taking the longer detour |
+| 6 | Route 2 closure and combined congestion/closure |
+| 7 | CCH versus LPA* under closure on Routes 2 and 3 |
+| 8 | Algorithm selection, limitations, and future routing requirements |
 
-These chapter positions are approximate. The portfolio's [methodology](methodology.md) qualifies the presentation's timing and scaling interpretations. Prepared CCH search excludes initial setup; repeated-request projections are not executed user-load experiments; the recorded graph-size samples do not prove logarithmic complexity.
+This guide follows the inspected final video's scene order. Transcript timestamps are omitted because they do not match the edited final file. The local final video inspected for this guide has a duration of approximately 28 minutes 7 seconds.
+
+The [methodology](methodology.md) separates prepared CCH search from initial setup, route demonstrations from aggregates, and repeated-request projections from measured workloads.

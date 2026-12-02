@@ -22,8 +22,8 @@ The long-route CCH result makes the benefit of preparation visible. The short-ro
 
 The growing-route track combines two effects: graph growth and route choice. The fixed-endpoint track helps, but I would make this distinction more prominent from the start. I would also replace the many-request projection with a measured batch that shares one traffic snapshot, and report total preparation and memory costs alongside search times.
 
-The presentation Q&A reinforced a communication lesson: a rounded speedup without its measurement boundary is easy to misinterpret. I now explain cold preparation, changed-cost updates, and prepared route search separately.
+A rounded speedup without its measurement boundary is easy to misinterpret. I distinguish cold preparation, changed-cost updates, and prepared route search throughout the result analysis.
 
 ## Responsibility
 
-My contribution was the overall project design and non-code work: problem framing, experimental direction, simulation and presentation requirements, result interpretation, the presentation script and materials, and Q&A preparation. Application coding was outside my personal contribution. This portfolio does not assign team implementation work to me individually.
+My contribution was the overall project design and non-code work: problem framing, experimental direction, simulation and presentation requirements, result interpretation, the presentation script and materials, and technical documentation. Application coding was outside my personal contribution. This portfolio does not assign team implementation work to me individually.
