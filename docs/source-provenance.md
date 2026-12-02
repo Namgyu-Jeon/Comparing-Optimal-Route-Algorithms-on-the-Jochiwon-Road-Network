@@ -22,6 +22,10 @@ The implementation and main measurements come from DCCS309 revision 8af1da9. The
 | demo-r2000.json | public/study/traces/r2000.json |
 | traffic-route-3.json | public/study/traffic/T2-r2000-3.json |
 
+## Extension Summary Analysis
+
+The [5–30 km CSV](../results/raw/scaling-5-to-30km.csv) is an extension summary stored separately from the main benchmark. It contains ten values under each of three conditions. The plots use `pairedMs`, and the logarithmic model uses the `logarithmic_workload` rows. The [fit coefficients](../results/extension-fit.json) describe a least-squares fit to those ten values. Network size and route distance are reported together in the article.
+
 ## Map Data
 
 © OpenStreetMap contributors, [Open Database License](https://www.openstreetmap.org/copyright). The saved graph includes coordinates, road geometry, OSM timestamp, and source hash. The route figures are drawn from this graph and saved edge IDs.
