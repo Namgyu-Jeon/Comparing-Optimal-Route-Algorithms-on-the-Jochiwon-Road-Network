@@ -29,6 +29,14 @@ Two measures are central to the experiments:
 
 Distance remains useful because the fastest route can change after congestion. A longer detour may take less time than a short road with a high travel-time cost. The experiments compare route quality and calculation speed separately.
 
+### Route Optimality and Search Efficiency
+
+For a path P, the objective is to minimize `C(P) = Σ c(e)`. The normal experiment uses `c(e) = length(e)`. The traffic experiment uses `c(e) = length(e) / speed(e) × congestion factor`, with distance and speed converted to compatible units. A closure makes an edge unavailable.
+
+If every speed is the same, multiplying distance by a common positive conversion factor leaves the best route unchanged. Once different congestion factors are applied, that equivalence disappears. Route distance is then an outcome to report alongside travel time, rather than the objective to minimize.
+
+This also explains why several algorithms can return the same distance and travel time but have different computation times. They solve the same weighted problem using different amounts of work. Equal minimum costs are the relevant comparison even if tied routes use different road sequences. The normal run log checks length agreement with Dijkstra within 0.01 m; it records no mismatches on the tested inputs.
+
 ## 3. Road Network and Cost Model
 
 The road graph uses OpenStreetMap road connections, lengths, and permitted directions around Jochiwon. The main experiments use networks with **80, 552, 1,573, 2,455, and 4,006 intersections**, corresponding to the 0.5, 1, 2, 3, and 5 km radius settings. Smaller graphs are also used to explain the algorithms.
@@ -45,6 +53,10 @@ The model uses real road geometry and simplified traffic costs. Individual signa
 
 Map data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
 
+![Road costs, route quality, and calculation time](figures/routing-cost-model.png)
+
+The diagram shows the project model: road costs determine the route objective, while the algorithm determines the computation needed to solve it.
+
 ## 4. Algorithms
 
 ### 4.1 DFS-Based Exhaustive Search
@@ -59,11 +71,24 @@ Dijkstra repeatedly selects the unconfirmed vertex with the lowest accumulated c
 
 With nonnegative edge costs, a settled vertex has its minimum cost. This avoids enumerating complete alternatives, but the search has no estimate of the remaining cost to the destination.
 
+The optimal-substructure property explains why a shortest path contains shortest subpaths. Dijkstra additionally needs nonnegative edge costs for its greedy settlement rule: an unsettled continuation cannot later make the cheapest extracted cost smaller. Negative edges would break that argument. The search expands through outgoing roads of the selected vertex; it does not update every intersection inside a geometric radius. [Dijkstra, 1959](https://ir.cwi.nl/pub/9256/9256D.pdf).
+
+With an adjacency list and a binary heap, the standard bound is `O((|V| + |E|) log |V|)`, where V and E are vertices and edges. A timing curve from selected requests is a different object from this worst-case bound. [Cornell CS2110](https://www.cs.cornell.edu/courses/cs2110/2026sp/lectures/lec23/).
+
 ### 4.3 A*
 
 A* selects candidates using `f(v) = g(v) + h(v)`: the cost from the start plus an estimate of the remaining cost. A useful estimate lets it reach the destination with less exploration than Dijkstra.
 
 For distance search, this project uses straight-line distance scaled by 0.999. For travel-time search, it converts that distance into time. A safe time estimate is straight-line distance divided by a maximum possible speed, provided the modeled road costs respect that speed bound. Congestion increases the costs, so the base-speed lower bound remains usable in these experiments.
+
+Two properties make the heuristic precise:
+
+- **Admissibility:** `0 ≤ h(v) ≤ h*(v)`, where h* is the true minimum remaining cost.
+- **Consistency:** `h(u) ≤ c(u,v) + h(v)` for each edge, with `h(goal) = 0`.
+
+Consistency is important for a graph search that settles vertices without reopening them. Geometric lower bounds rely on road lengths and speed limits satisfying these inequalities. [UC Berkeley CS188, Note 3](https://inst.eecs.berkeley.edu/~cs188/archive/fa23/assets/notes/cs188-fa23-note03.pdf).
+
+For a simple time-cost illustration, suppose the destination is 6 km away in a straight line and a 9 km road route permits 90 km/h. That route takes 6 minutes. A hint calculated as `6 km / 30 km/h = 12 minutes` overestimates it, whereas `6 km / 90 km/h = 4 minutes` is a valid lower bound. The maximum modeled speed matters; the average speed is not a safe substitute. This example illustrates the cost model, not a measured Jochiwon trip.
 
 ### 4.4 CCH
 
@@ -75,15 +100,33 @@ CCH separates preparation from route requests:
 
 The hierarchy can serve different start and destination pairs. When road weights change, shortcut costs also need updating. CCH exchanges preparation, storage, and update work for cheaper route searches.
 
+A shortcut represents an existing sequence of roads, rather than a new physical road. For example, if u–v and v–w cost 4 and 6, a connection through v costs 10; customization compares such candidates with other available connections. The hierarchy lets a search bypass intermediate vertices, then reconstruct the road sequence. Its higher levels mean later contraction ranks, not necessarily highways or faster roads. This separates weight-independent structure from changing costs. [Dibbelt, Strasser, and Wagner](https://arxiv.org/abs/1402.0402).
+
+Our implementation orders vertices by recursive geographic splits, postpones boundary vertices, and updates dependent shortcut costs after a change. This is an educational implementation of the three-stage design; its timings should not be treated as performance figures for an optimized CCH library.
+
 ### 4.5 LPA*
 
 LPA* keeps the calculated state from an earlier search. When an edge cost changes, it repairs the affected values and uses the remaining calculations again.
 
 This is useful for repeated planning with the same start and destination. Its benefit depends on how much of the old search remains useful. If many values need repairing, a fresh A* search can cost less.
 
+LPA* retains two values for a vertex: `g(v)`, its stored cost, and `rhs(v)`, the best cost obtained by looking one incoming edge back:
+
+`rhs(start) = 0`; otherwise `rhs(v) = min[g(u) + c(u,v)]` over predecessors u.
+
+A mismatch between g and rhs marks state that needs repair. A cost increase can invalidate an old value and propagate to successors; the affected region can extend well beyond the changed road. This is why remembering only the final route would be insufficient. The local-consistency mechanism is described in [Koenig, Likhachev, and Furcy](https://idm-lab.org/bib/abstracts/papers/aij04.pdf).
+
+As an illustration, suppose `g(v) = 10`, previously obtained from `g(u) = 4` and an edge costing 6. If that edge rises to 12 and no alternative is cheaper, `rhs(v)` becomes 16 while the old g remains 10. That disagreement triggers repair, including any successor costs that depend on v. It does not require discarding every unaffected value. These numbers illustrate the update rule, rather than a recorded road scenario.
+
 The small concept demonstrations show these mechanisms step by step: DFS makes 37 visits while completing six routes, Dijkstra makes eight visits, and A* seven. The prepared CCH search examines five distinct intersections. After the illustrated D–F cost change, LPA* takes four repair steps versus seven for a fresh A* search. These counts describe the teaching graph, with different work counted for search and repair.
 
 [Algorithm demonstrations](https://dccs-309.vercel.app/algorithms) · [Algorithm papers](references/references.md)
+
+### What Is Reused
+
+![Preparation and reuse in A*, CCH, and LPA*](figures/reuse-strategies.png)
+
+The diagram separates shared network preparation from a single planner's search state. CCH still runs a search for each request; LPA* can be instantiated for many users, but each planner retains its own state. A traffic change can be represented as a new weight on the same road, including an unavailable weight for closure, while adding road connections may require new topology preparation.
 
 ## 5. Experiment Design
 
@@ -104,10 +147,10 @@ The main benchmark has two tracks. One keeps the route endpoints fixed while exp
 | --- | --- |
 | Web application | Next.js, React, TypeScript, Tailwind CSS |
 | Visualization | Leaflet and custom simulation rendering |
-| Main benchmark runtime | Node.js v24.16.0 on Windows x64 |
-| Normal timing | One warm-up, then five measured runs per route |
+| Main benchmark runtime | Windows x64, Node.js v24.16.0 |
+| Normal timing | 1 warm-up, then 5 measured runs per route |
 | Summary | Median per route, then median across routes |
-| DFS limit | Two seconds per run |
+| DFS limit | 2 seconds per run |
 | Hosting | Vercel |
 
 CCH search times in the normal comparison exclude topology preparation and initial weight customization. Traffic CCH times include the changed-weight update and route search. Traffic LPA* times include applying changes and repairing an existing normal-condition search; the first plan is prepared beforehand.
@@ -115,6 +158,19 @@ CCH search times in the normal comparison exclude topology preparation and initi
 Visited intersections help explain the work, while elapsed time measures its cost. A visit can involve different operations in different methods. DFS revisits vertices through different paths, CCH processes a hierarchy, and LPA* may process a vertex again while repairing its state.
 
 Animation playback is slowed for explanation and is independent of measured calculation time. The full timing definitions are in [measurement methodology](docs/methodology.md).
+
+### Repeated Measurement and Small Differences
+
+For the first selected route in the 10-node growing-route track, the five measured runs give:
+
+| Method | Minimum | Median | Maximum |
+| --- | --- | --- | --- |
+| Dijkstra | 0.0810 ms | 0.1339 ms | 0.1544 ms |
+| A* | 0.0822 ms | 0.1191 ms | 0.1474 ms |
+
+Source: [raw normal runs](results/raw/normal-runs.csv), `T2-n10-1`. These are benchmark repetitions, separate from the animation timings. The ranges overlap, so this sample alone does not establish a stable ranking; no significance test is claimed. In the 10-node aggregate Dijkstra is faster, illustrating that a route-level result and an aggregate answer different comparisons.
+
+The median of route medians gives each route one contribution. It is not generally equal to pooling every timing sample, and it is not the arithmetic mean. Five repeats reduce the influence of a single outlier but do not establish a production latency distribution.
 
 ## 7. Repository Structure
 
@@ -220,6 +276,21 @@ Using the Route 2 search times and the recorded setup gives approximately **115 
 
 [CCH preparation table](results/result-summary.md#3-cch-preparation-outside-normal-search-timers)
 
+### Cold Start and Traffic-Update Costs
+
+With `P = 88.3264 ms`, `a = 0.8811 ms`, and `q = 0.1123 ms`, the model gives:
+
+| Requests K | A* total | CCH setup + searches |
+| --- | --- | --- |
+| 1 | 0.8811 ms | 88.4387 ms |
+| 100 | 88.1100 ms | 99.5564 ms |
+| 115 | 101.3265 ms | 101.2409 ms |
+| 1,000 | 881.1000 ms | 200.6264 ms |
+
+These are calculated totals, not batch measurements. At 115 requests the modeled advantage is only 0.0856 ms, so the exact crossing should not be treated as a stable service threshold.
+
+For multiple traffic states, the broader CCH model is `P + Σ(update cost + searches in that state)`. A* sums its fresh-search costs. Frequent updates add repeated customization cost; high request counts help only when each state serves enough requests at favorable search times. Memory and concurrency would also need measurement.
+
 ## 11. Experiment 4: Congestion and Road Closures
 
 ![Response times after road costs change](figures/traffic-comparison.png)
@@ -256,6 +327,20 @@ LPA* benefits when enough of the previous search can be kept. Repairing a large 
 CCH updates costs in a shared hierarchy. LPA* repairs the state of a particular earlier search. These different reuse strategies explain why their ranking changes between routes.
 
 The site's multiple-request table estimates `K × A* search`, `one CCH update + K × search`, and `K × LPA* repair`. It illustrates how shared preparation could affect total cost. A batch measurement with one common traffic snapshot is still needed: the current traffic routes each have their own cost changes.
+
+### Search Visits and Repair Work
+
+The combined Route 2 case makes the difference between work counters concrete:
+
+| Method | Distinct vertices | Processing visits | Response time |
+| --- | --- | --- | --- |
+| A* | 1,372 | 1,372 | 1.1786 ms |
+| CCH | 110 | 146 | 1.4859 ms |
+| LPA* | 1,025 | 1,715 | 3.4264 ms |
+
+CCH's search examines few intersections, but its response also updates **7,056 hierarchy arcs**. That count is not a number of physical intersections or additional roads. The recorded component medians are 1.2435 ms for the update and 0.2505 ms for the route search. Component medians do not have to sum to the response median.
+
+LPA* processes some vertices more than once: 1,715 processing visits cover 1,025 distinct vertices. The result shows repair overhead alongside fewer unique vertices than A*. It does not identify a universal percentage of changed roads at which LPA* becomes slower. That boundary depends on the affected search state and the implementation cost of repairing it. Source: [Route 2, combined condition](results/raw/traffic-route-2.json).
 
 ## 12. Experiment 5: A Longer but Faster Detour
 
