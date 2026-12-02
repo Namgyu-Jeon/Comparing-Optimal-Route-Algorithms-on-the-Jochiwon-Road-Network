@@ -1,5 +1,7 @@
 # AI Project Working Agreement
 
+Project-specific scope: this is a documentation portfolio. Reviewed figures in `figures/`, presentation PDFs in `docs/`, and public evidence in `results/raw/` are approved deliverables, not accidental build output. See `PROJECT_INIT.md` and `docs/source-provenance.md`. The template MIT license covers inherited workflow files only; it does not relicense team or third-party materials.
+
 This file is the project entry point for Codex and the shared instruction source for Claude Code.
 Keep it concise. Put detailed procedures in `docs/ai/` and load only the playbook relevant to the task.
 

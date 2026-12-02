@@ -1,52 +1,31 @@
-# Project initialization
+# Portfolio project definition
 
-Status: `Not initialized`
+Initialized: 2026-12-02. The owner approved the portfolio brief and, separately, public repository creation, a feature-branch commit, push, and Draft PR. Human content review and merge remain pending.
 
-This file turns the generic repository into a specific project. The AI must begin with read-only discovery and must not invent product decisions.
+## Approved brief
 
-## Initialization interview
+Create an English-only personal technical-blog portfolio for Group C1's Jochiwon route-search project. Follow the structure and explanatory tone of the owner's earlier autonomous-driving network portfolio. Use the final presentation, linked video, live simulator, and team results. Attribute Namgyu Jeon's contribution to overall design and non-code work; do not claim individual application-code authorship.
 
-Collect and confirm:
+The audience is a reader who wants to understand the problem, experimental choices, results, trade-offs, and the author's role. Success means that reader can follow the narrative and reach the relevant slides, video, simulator, source revision, and archived evidence.
 
-1. Project name and one-sentence purpose
-2. Target users and their primary problem
-3. One end-to-end success flow for the first milestone
-4. Explicit non-goals and legal/security boundaries
-5. Supported platforms and environments
-6. Technology constraints and approved dependencies
-7. Data storage, privacy, backup, migration, and deletion expectations
-8. UI, accessibility, performance, and localization expectations
-9. Test levels, deterministic quality commands, and manual checks
-10. Packaging, deployment, release, and repository visibility policy
-11. Git workflow and which external actions require separate approval
-12. Highest-risk assumptions that need research or a prototype
+## Architecture and source of truth
 
-## Required proposal before writing
+The root README is the narrative. `docs/methodology.md` defines the measurements; `docs/source-provenance.md` maps evidence; `results/raw/` preserves public upstream data; `scripts/build_results.py` rebuilds figures and tables. These documents are the project specification. Avoid creating another product specification with conflicting copies of the same decisions.
 
-Present:
+The repository is documentation and analysis, not a deployed application. It has no runtime service, database, credentials, or production dependency changes. The analysis script uses Python and an already available matplotlib installation. The validator uses only the Python standard library.
 
-- the interpreted product scope;
-- open decisions and recommended defaults;
-- milestone map with acceptance gates;
-- proposed architecture and repository layout;
-- files to create or update;
-- verification plan;
-- rollback baseline;
-- approval request following `docs/ai/APPROVAL_MODEL.md`.
+## Verification and boundaries
 
-## After approval
+- Rebuild figures and tables from the archived results.
+- Verify local links, source hashes, and published medians against raw measurements.
+- Inspect figure output and all exported slide pages.
+- Scan public files for private paths, credentials, unexpected media, and unrelated material.
+- Owner review remains a human step; automated checks do not complete it.
 
-Populate at minimum:
+No original team checkout, team branch, team main, existing source artifact, or video is changed. The rollback baseline is the untouched source material; the portfolio lives in its own destination.
 
-- `README.md`
-- `docs/PRD.md`
-- `docs/DEVELOPMENT_GUIDE.md`
-- `docs/ARCHITECTURE.md`
-- `docs/TESTING.md`
-- `docs/SECURITY.md`
-- `docs/DECISIONS.md`
-- `docs/CHANGELOG.md`
-- `docs/ai/CURRENT_STATE.md`
-- project-specific test and validation commands in `docs/ai/QUALITY_GATES.md`
+## Git publication
 
-Replace this status with `Initialized: YYYY-MM-DD` only after the user approves the resulting project definition. Remove unused optional modules rather than leaving misleading rules active.
+Use the owner's `Namgyu-Jeon/ai-assisted-project-workflow-template` when creating the new repository. Map its project documents to the evidence and specification above rather than repeating the requirements interview. A feature branch holds portfolio changes. New repository creation, commit, push, Draft PR, and merge require their respective explicit owner approvals. The requested final visibility is public; existing repository visibility is not changed.
+
+Do not apply the workflow template's software license to the team's slides, data, or application. Preserve the source and data attribution in `docs/source-provenance.md`.

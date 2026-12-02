@@ -88,7 +88,8 @@ def main() -> int:
             continue
         if any(part in FORBIDDEN_PARTS for part in path.relative_to(ROOT).parts):
             errors.append(f"forbidden generated path: {path.relative_to(ROOT)}")
-        if path.is_file() and path.suffix.lower() in FORBIDDEN_SUFFIXES:
+        approved_figure = path.parent == ROOT / "figures" and path.suffix.lower() == ".png"
+        if path.is_file() and path.suffix.lower() in FORBIDDEN_SUFFIXES and not approved_figure:
             errors.append(f"forbidden binary/archive: {path.relative_to(ROOT)}")
 
     for relative in ("AGENTS.md", "CLAUDE.md"):

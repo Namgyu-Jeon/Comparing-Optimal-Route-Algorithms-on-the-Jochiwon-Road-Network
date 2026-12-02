@@ -1,0 +1,41 @@
+{
+  "upstream_commit": "8af1da9b4cb3c76c30a0fba58e74c6b32f0f5fbd",
+  "files": {
+    "results/raw/demo-r5000.json": {
+      "sha256": "06072bd3d8a5d325e72bc03ee3c3cf280785c0c7d2bfa39a30ed8e6ca38f1fd3",
+      "bytes": 1440452
+    },
+    "results/raw/normal-runs.csv": {
+      "sha256": "225e8c5cfeafcdf2649bdc47a32b10a64118e59d7cccc5f5562dca5f62924d15",
+      "bytes": 852824
+    },
+    "results/raw/normal-summary.csv": {
+      "sha256": "17de4684f151648eb9bc621d6b5ab2f89e568362729a8ba5c9c2210489a446fb",
+      "bytes": 13621
+    },
+    "results/raw/road-graph.json": {
+      "sha256": "cc32ba68657f78a596d6ecdb685d93b30c65f2fe5e194c8498f1fd84a92e06cc",
+      "bytes": 1205743
+    },
+    "results/raw/study-config.json": {
+      "sha256": "b7c6648da86654233e42ae1dff81c3ae39a30ea8196b3de8bda9424f7192013b",
+      "bytes": 1021
+    },
+    "results/raw/study-meta.json": {
+      "sha256": "2a9f4fec042c918f6c1b89130dd7bc4f69eb25c69bc7062d67f33dd19bee2ea9",
+      "bytes": 36378
+    },
+    "results/raw/traffic-index.json": {
+      "sha256": "328665a006dccf4d32661174cb53635b1c126c0ca8a50560cc35ca9bcdac536b",
+      "bytes": 3689
+    },
+    "results/raw/traffic-route-2.json": {
+      "sha256": "192dc8fe27dd2a0b2a8d5d53116fd897a44458dd46bd950bc3dd0b7178deafab",
+      "bytes": 197624
+    },
+    "results/raw/traffic-runs.csv": {
+      "sha256": "d0db2551176aa46415bf3f34b9111c285ebf9ac597e5c8597aee2b516b0acee9",
+      "bytes": 53653
+    }
+  }
+}

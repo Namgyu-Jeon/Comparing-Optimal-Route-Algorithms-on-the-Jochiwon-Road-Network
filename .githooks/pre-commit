@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+branch=$(git symbolic-ref --quiet --short HEAD) || exit 1
+if [ "$branch" = main ] || [ "$branch" = master ]; then
+  echo "Commit blocked: use a feature branch." >&2
+  exit 1
+fi
+git diff --cached --check

@@ -1,43 +1,17 @@
-# Current Project State
+# Current project state
 
-Last verified: `YYYY-MM-DD`
+Last verified: 2026-12-02.
 
-## Repository
+- Project: Jochiwon route-search personal portfolio.
+- Branch: `docs/c1-portfolio`; default branch: `main`.
+- Approved template baseline: `37de6e49bd2710d56e0466cc44470ce6eb91baa2`.
+- Upstream team evidence: `8af1da9b4cb3c76c30a0fba58e74c6b32f0f5fbd`.
+- Lifecycle: `GIT_APPROVED`; owner approved new public repository creation, commit, normal push, and Draft PR.
+- Local scope: portfolio content plus initialized workflow documents and a main-branch commit guard.
+- Evidence: five figures and result tables rebuilt; nine archived hashes and 150 published timing medians checked; figures and all PDF pages inspected by the agent.
+- Human manual acceptance: pending. Do not claim `MANUAL_VERIFIED`.
+- Exclusions: no team-repository modification, no merge, no application deployment, no raw videos or private transcripts, no new dependency installation.
+- Next authorized action: finish staged checks, commit with `docs: add Jochiwon route algorithm portfolio`, push feature branch, and open a Draft PR.
+- Rollback point: template baseline above; original team sources and local artifacts remain untouched.
 
-- Project: `[PROJECT_NAME]`
-- Default branch: `[DEFAULT_BRANCH]`
-- Current branch: `[CURRENT_BRANCH]`
-- Approved baseline commit: `[FULL_COMMIT_SHA]`
-- Working tree: `[CLEAN_OR_DESCRIBE_PRESERVED_CHANGES]`
-- Lifecycle stage: `DISCOVERY`
-
-## Active milestone
-
-- ID and name: `[MILESTONE]`
-- Objective: `[OBJECTIVE]`
-- Approved scope: `[SCOPE_OR_NOT_YET_APPROVED]`
-- Explicit exclusions: `[EXCLUSIONS]`
-- Manual acceptance owner: `[PERSON_OR_ROLE]`
-
-## Evidence
-
-| Check | Last result | Evidence date |
-|---|---|---|
-| Focused tests | Not run | - |
-| Full tests | Not run | - |
-| Lint/static checks | Not run | - |
-| Dependency health | Not run | - |
-| Diff/secret/unwanted-file checks | Not run | - |
-| Manual verification | Not run | - |
-
-## Blockers and risks
-
-- `[NONE_OR_ITEM]`
-
-## Next authorized action
-
-`[READ_ONLY_PLAN_OR_EXACT_APPROVED_ACTION]`
-
-## Resume note
-
-Record only the minimum verified context needed for a new session. Do not paste private chat, full logs, secrets, personal paths, or speculative conclusions.
+Project specification: [PROJECT_INIT.md](../../PROJECT_INIT.md). Reader-facing evidence: [source provenance](../source-provenance.md).
