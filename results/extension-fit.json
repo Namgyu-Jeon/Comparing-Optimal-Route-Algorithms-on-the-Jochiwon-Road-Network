@@ -1,9 +1,0 @@
-{
-  "model": "paired_gap_ms = a * ln(nodes) + b",
-  "condition": "logarithmic_workload",
-  "a": 0.24427291542016424,
-  "b": -1.8138502715702223,
-  "r_squared": 0.9909863593959399,
-  "points": 10,
-  "scope": "descriptive fit to a summary archive; not an algorithmic complexity claim"
-}

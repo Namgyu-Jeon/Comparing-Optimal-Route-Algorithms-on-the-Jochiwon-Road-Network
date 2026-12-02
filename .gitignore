@@ -1,51 +1,23 @@
-# Local AI preferences and tool state
-CLAUDE.local.md
-.codex/
-
-# Secrets and local configuration
+# Local configuration and credentials
 .env
 .env.*
-!.env.example
 *.local
 *.log
 
-# User data and generated output
-*.db
-*.db-wal
-*.db-shm
-*.sqlite
-*.sqlite3
-downloads/
+# Local tools, previews, and caches
+.codex/
+.claude/
 output/
-artifacts/
-build/
-dist/
+preview/
 tmp/
-temp/
-
-# Language and tool caches
-.venv/
-venv/
-node_modules/
 __pycache__/
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-.coverage
-coverage/
+node_modules/
 
-# Editor and OS files
-.idea/
-.vscode/
-.DS_Store
-Thumbs.db
-
-# Portfolio exclusions
-*.pyc
-.next/
+# Unpublished media and temporary files
 *.mp4
 *.mov
 *.MOV
 *.zip
 ~$*
-preview/
+.DS_Store
+Thumbs.db

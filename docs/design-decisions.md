@@ -18,4 +18,4 @@ CCH reuses network preparation across requests. LPA* reuses an earlier search fo
 
 ## Control Graph and Route Growth
 
-The fixed-endpoint track expands the available graph while preserving the route request. The growing-route track changes both. The extension summary reports three route-growth conditions so the timing trend can be interpreted alongside the requested route distance.
+The fixed-endpoint track expands the available graph while preserving the route request. The growing-route track changes both.

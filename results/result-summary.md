@@ -114,48 +114,10 @@ The r2000 DFS value is a timeout, not completed execution. These saved route tra
 | closure | 3 | 1.2630 | 1.0593 | 1.5653 |
 | both | 3 | 1.5646 | 1.5635 | 3.2408 |
 
-## 7. Archived 5–30 km extension
-
-This is a separate summary archive, not part of the pinned main benchmark. Its 5 km graph contains 4,291 nodes rather than 4,006. The pairedMs column is the archived paired gap statistic, not the subtraction of the two displayed algorithm summary times. Individual paired runs, graph-generation code, and runtime metadata are unavailable in this archive.
-
-| Condition | Radius (km) | Nodes | Route distance (km) | Recorded time difference (ms) |
-| --- | --- | --- | --- | --- |
-| fixed | 5 | 4291 | 6.5282919 | 0.21255 |
-| fixed | 6 | 4957 | 6.5282919 | 0.24105 |
-| fixed | 7.5 | 6480 | 6.5282919 | 0.2878 |
-| fixed | 9 | 7409 | 6.5282919 | 0.29795 |
-| fixed | 11 | 10020 | 6.5282919 | 0.2911 |
-| fixed | 14 | 15926 | 6.5282919 | 0.30115 |
-| fixed | 17 | 22988 | 6.5282919 | 0.2962 |
-| fixed | 20 | 34034 | 6.5282919 | 0.3016 |
-| fixed | 25 | 48276 | 6.5282919 | 0.30685 |
-| fixed | 30 | 64680 | 6.5282919 | 0.3009 |
-| growing | 5 | 4291 | 6.5282919 | 0.21475 |
-| growing | 6 | 4957 | 8.4602279 | 0.26275 |
-| growing | 7.5 | 6480 | 9.5621424 | 0.3759 |
-| growing | 9 | 7409 | 12.085595 | 0.38195 |
-| growing | 11 | 10020 | 14.406312 | 0.6194 |
-| growing | 14 | 15926 | 17.915075 | 1.1577 |
-| growing | 17 | 22988 | 22.968283 | 1.426 |
-| growing | 20 | 34034 | 24.512945 | 2.19425 |
-| growing | 25 | 48276 | 32.789429 | 3.65005 |
-| growing | 30 | 64680 | 39.427095 | 6.073 |
-| logarithmic_workload | 5 | 4291 | 6.5282919 | 0.21085 |
-| logarithmic_workload | 6 | 4957 | 7.2030115 | 0.28615 |
-| logarithmic_workload | 7.5 | 6480 | 8.237258 | 0.34785 |
-| logarithmic_workload | 9 | 7409 | 8.7063474 | 0.3886 |
-| logarithmic_workload | 11 | 10020 | 9.4581004 | 0.41965 |
-| logarithmic_workload | 14 | 15926 | 10.97145 | 0.51075 |
-| logarithmic_workload | 17 | 22988 | 12.131717 | 0.6277 |
-| logarithmic_workload | 20 | 34034 | 12.423483 | 0.72935 |
-| logarithmic_workload | 25 | 48276 | 13.891818 | 0.8178 |
-| logarithmic_workload | 30 | 64680 | 14.563527 | 0.9211 |
-
-## 8. What was checked
+## 7. What was checked
 
 - 5,625 normal raw rows and 135 traffic raw rows are archived.
 - The archived normal run log lists zero distance mismatches against Dijkstra. This is a recorded check, not a new independent proof.
 - All 135 archived traffic response rows report success.
-- The extension fit is descriptive, not a complexity proof. No industry-wide speedup is inferred.
 
 See [methodology](../docs/methodology.md) for the measurement boundaries.

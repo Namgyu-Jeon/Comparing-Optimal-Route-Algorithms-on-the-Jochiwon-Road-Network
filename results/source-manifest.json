@@ -36,11 +36,6 @@
       "bytes": 1205743,
       "origin": "pinned team repository"
     },
-    "results/raw/scaling-5-to-30km.csv": {
-      "sha256": "72a01bed99a9a1c7bf770092f02ea0d572f93268071a0e886ec50489b8232f67",
-      "bytes": 2364,
-      "origin": "separate project extension summary; not the pinned upstream benchmark"
-    },
     "results/raw/study-config.json": {
       "sha256": "b7c6648da86654233e42ae1dff81c3ae39a30ea8196b3de8bda9424f7192013b",
       "bytes": 1021,
